@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | AnimalCare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* === GLOBAL STYLES === */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #4CAF50, #43a047);
+      padding: 12px 30px;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      font-size: 1.5rem;
+    }
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    .nav-right a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-right a:hover {
+      color: #dcedc8;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2e7d32;
+    }
+    /* === CONTAINER === */
+.container {
+  max-width: 900px;       /* ⬅️ Reduced width (was 1100px) */
+  margin: 40px auto;
+  padding: 0 15px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+/* === ORDER GRID === */
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));  /* Slightly smaller cards */
+  gap: 18px;
+  justify-items: center;
+}
+
+
+    /* === CARD === */
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card-content h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .card-content p {
+      margin: 6px 0;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* === STATUS === */
+    .status {
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+    .status.pending {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+    .status.delivered {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 15px;
+    }
+    
+    .buttons a, .buttons button {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .buy { background-color: #4CAF50; }
+    .buy:hover { background-color: #43a047; }
+    
+    .remove { background-color: #e53935; }
+    .remove:hover { background-color: #d32f2f; }
+    
+    @media (max-width: 768px) {
+      .card { width: 90%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fas fa-paw logo-icon"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('listing') }}">Back</a>
+      <a href="{{ url_for('wishlist') }}">Wishlist</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Orders -->
+  <div class="container">
+    <h1>📦 My Orders</h1>
+
+    {% if items %}
+    <div class="orders-grid">
+      {% for item in items %}
+      <div class="card">
+        <img src="{{ item[5] }}" alt="{{ item[2] }}">
+        <div class="card-content">
+          <h3>{{ item[2] }}</h3>
+          <p>Animal: {{ item[1] }}</p>
+          <p>Price: ₹{{ item[3] }}</p>
+          <p>Place: {{ item[4] }}</p>
+      
+          <div class="status {% if item[7] == 'Delivered' %}delivered{% else %}pending{% endif %}">
+            {{ item[7] }}
+          </div>
+      
+          <div class="buttons">
+            <a href="#" class="buy"><i class="fas fa-location-arrow"></i> Track Order</a>
+      
+            <!-- Cancel Order Button -->
+            <form action="{{ url_for('cancel_order', order_id=item[0]) }}" method="POST" style="display:inline;">
+              <button type="submit" class="remove">
+                <i class="fas fa-times"></i> Cancel
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="text-align:center; font-size:1.2rem; color:#777;">No orders placed yet.</p>
+    {% endif %}
+  </div>
+  <script>
+    document.querySelectorAll('.remove').forEach(button => {
+      button.addEventListener('click', function(event) {
+        if (!confirm('Are you sure you want to remove this order?')) {
+          event.preventDefault();
+        }
+      });
+    });
+    </script>
+    
+</body>
+</html>

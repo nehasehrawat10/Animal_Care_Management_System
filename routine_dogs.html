@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog Routine | Animal Care</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left { display: flex; align-items: center; }
+    .logo-icon { font-size: 28px; color: #4CAF50; margin-right: 10px; }
+    .brand-name { font-size: 20px; font-weight: 600; color: #2c3e50; }
+    .nav-right a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-right a:hover { color: #4CAF50; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(120deg, #fff, #e8f5e9);
+    }
+    .hero h1 {
+      font-size: 2.3rem;
+      color: #2c3e50;
+    }
+    .hero p {
+      color: #555;
+      max-width: 700px;
+      margin: 15px auto;
+      font-size: 1.1rem;
+    }
+
+    /* Routine Container */
+    .routine-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 50px 10%;
+    }
+
+    /* Routine Card */
+    .routine-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .routine-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .routine-card h3 {
+      color: #4CAF50;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    .routine-card p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    /* Button */
+    .mark-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .mark-btn:hover {
+      background: #43a047;
+    }
+    .done {
+      background: #9ccc65 !important;
+    }
+
+    /* Notification */
+    #notification {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: fadeInOut 4s ease;
+      z-index: 999;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(10px); }
+      10%, 90% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.8rem; }
+      .routine-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fas fa-paw logo-icon"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('routine') }}">Back</a>
+      <a href="{{ url_for('rescue') }}">Rescue</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>🐶 Daily Dog Care Routine</h1>
+    <p>Help your dog stay healthy, happy, and full of energy by following these daily care steps!</p>
+  </section>
+
+  <!-- Routine Steps -->
+  <section class="routine-container">
+    <div class="routine-card">
+      <h3>1. Morning Walk & Exercise</h3>
+      <p>Take your dog for a 20–30 minute walk to start the day with energy and joy.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>2. Feeding Time</h3>
+      <p>Provide a balanced breakfast with clean water. Avoid overfeeding or too many treats.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>3. Grooming & Brushing</h3>
+      <p>Brush your dog’s fur to reduce shedding and check for fleas or ticks regularly.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>4. Training or Mental Games</h3>
+      <p>Spend time teaching commands or playing puzzles to keep your dog’s mind sharp.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>5. Evening Walk</h3>
+      <p>Take your dog for an evening stroll. It helps them relax and improves digestion.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>6. Relaxation & Cuddles</h3>
+      <p>Give your dog some love and relaxation time before bed. They deserve it!</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+  </section>
+
+  <!-- Notification -->
+  <div id="notification">
+    🐾 Awesome! You’ve completed your dog’s routine for today!
+  </div>
+
+  <script>
+    function markDone(btn) {
+      btn.classList.add('done');
+      btn.textContent = "Completed ✅";
+      checkAllDone();
+    }
+
+    function checkAllDone() {
+      const buttons = document.querySelectorAll('.mark-btn');
+      const allDone = Array.from(buttons).every(btn => btn.classList.contains('done'));
+      if (allDone) {
+        showNotification();
+        localStorage.setItem('dogRoutineDone', new Date().toDateString());
+      }
+    }
+
+    function showNotification() {
+      const note = document.getElementById('notification');
+      note.style.display = 'block';
+      setTimeout(() => note.style.display = 'none', 4000);
+    }
+
+    // Daily Reset
+    window.onload = () => {
+      const lastDone = localStorage.getItem('dogRoutineDone');
+      if (lastDone !== new Date().toDateString()) {
+        document.querySelectorAll('.mark-btn').forEach(btn => {
+          btn.classList.remove('done');
+          btn.textContent = "Mark as Done";
+        });
+      }
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Care Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- 🌿 Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fa-solid fa-paw"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- 🐾 Hero Section with Animated Photos -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Welcome to <span class="highlight">Animal Care Management</span></h1>
+      <p class="tagline">“Because every paw deserves care, comfort, and love.”</p>
+      <p class="intro">
+        A modern platform designed to help caretakers, vets, and shelters 
+        manage animal health, feeding, and happiness — all in one place.
+      </p>
+      <div class="buttons">
+        <a href="{{ url_for('login') }}" class="btn">Login</a>
+        <a href="{{ url_for('register') }}" class="btn secondary">Register</a>
+      </div>
+    </div>
+
+    <div class="hero-images">
+      <div class="img-box">
+        <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?auto=format&fit=crop&w=400&q=80" alt="dog">
+      </div>
+      <div class="img-box">
+        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=400&q=80" alt="cat">
+      </div>
+      <div class="img-box">
+        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=400&q=80" alt="rabbit">
+      </div>
+    </div>
+  </section>
+
+  <!-- 🐶 About Section -->
+  <section id="about" class="about">
+    <h2>About Our Mission</h2>
+    <p>
+      At <strong>AnimalCare</strong>, we believe technology should serve compassion.  
+      Our system helps you track each animal’s feeding, medical history, and daily routines 
+      — ensuring that every creature gets the care it deserves.
+    </p>
+    <div class="gallery">
+      <img src="{{ url_for('static', filename='dog.jpg') }}" alt="Dog">
+      <img src="https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?auto=format&fit=crop&w=300&q=80" alt="parrot">
+      <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=300&q=80" alt="kitten">
+    </div>
+  </section>
+
+  <!-- 🩷 Footer -->
+  <footer>
+    <p>Made with ❤️ for animals and their caretakers.</p>
+  </footer>
+</body>
+</html>

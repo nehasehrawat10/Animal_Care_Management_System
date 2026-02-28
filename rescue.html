@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rescue | Animal Care</title>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <style>
+    /* === Navbar === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left { display: flex; align-items: center; }
+    .logo-icon { font-size: 28px; color: #4CAF50; margin-right: 10px; }
+    .brand-name { font-size: 20px; font-weight: 600; color: #2c3e50; }
+    .nav-right a { margin-left: 20px; text-decoration: none; font-weight: 500; color: #444; transition: 0.3s; }
+    .nav-right a:hover { color: #4CAF50; }
+
+    /* === Hero Section === */
+    .hero-rescue {
+      text-align: center;
+      padding: 50px 10%;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      color: #2c3e50;
+    }
+    .hero-rescue h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .hero-rescue p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    /* === Rescue Process Container === */
+    .rescue-process {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #f7f9fc;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .rescue-process h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      color: #4CAF50;
+    }
+    .rescue-step {
+      background: #fff;
+      padding: 15px 20px;
+      border-left: 6px solid #4CAF50;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+    }
+    .rescue-step:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* === Famous Rescue Sites Container === */
+    .rescue-sites {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px;
+      background: #f7f9fc;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .rescue-sites h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      color: #4CAF50;
+    }
+    .rescue-sites ul {
+      list-style: none;
+      padding: 0;
+    }
+    .rescue-sites li {
+      background: #fff;
+      margin-bottom: 12px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    .rescue-sites li:hover {
+      transform: translateX(5px);
+    }
+    .rescue-sites a {
+      text-decoration: none;
+      color: #4CAF50;
+      font-weight: 600;
+    }
+
+    @media (max-width:768px) {
+      .hero-rescue h1 { font-size: 2rem; }
+      .rescue-process h2, .rescue-sites h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fas fa-paw logo-icon"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('profile') }}">Back</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-rescue">
+    <h1>Animal Rescue Process 🐾</h1>
+    <p>Learn how to safely rescue animals and find resources to help them thrive in new environments.</p>
+  </section>
+
+  <!-- Rescue Process Container -->
+  <div class="rescue-process">
+    <h2>Step-by-Step Rescue Process</h2>
+    <div class="rescue-step">1. Assess the situation and ensure your safety.</div>
+    <div class="rescue-step">2. Approach the animal calmly and avoid sudden movements.</div>
+    <div class="rescue-step">3. Provide immediate care such as food, water, or first aid.</div>
+    <div class="rescue-step">4. Transport the animal to a safe location or shelter if necessary.</div>
+    <div class="rescue-step">5. Contact a local animal rescue organization or veterinarian for further support.</div>
+    <div class="rescue-step">6. Record any observations and report to relevant authorities if needed.</div>
+  </div>
+
+  <!-- Famous Rescue Sites Container -->
+  <div class="rescue-sites">
+    <h2>Famous Animal Rescue Organizations</h2>
+    <ul>
+      <li><a href="https://www.aspca.org/" target="_blank">ASPCA (American Society for the Prevention of Cruelty to Animals)</a></li>
+      <li><a href="https://www.worldanimalprotection.org/" target="_blank">World Animal Protection</a></li>
+      <li><a href="https://www.peta.org/" target="_blank">PETA (People for the Ethical Treatment of Animals)</a></li>
+      <li><a href="https://www.animalsheltering.org/" target="_blank">The Humane Society & Animal Sheltering</a></li>
+      <li><a href="https://www.redrover.org/" target="_blank">RedRover</a></li>
+    </ul>
+  </div>
+
+</body>
+</html>

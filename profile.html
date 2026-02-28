@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | Animal Care</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left { display: flex; align-items: center; }
+    .logo-icon { font-size: 28px; color: #4CAF50; margin-right: 10px; }
+    .brand-name { font-size: 20px; font-weight: 600; color: #2c3e50; }
+    .nav-right a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-right a:hover { color: #4CAF50; }
+
+    /* Hero Section */
+    .hero-profile {
+      text-align: center;
+      padding: 60px 10%;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    }
+    .hero-profile h1 { font-size: 2rem; color: #2c3e50; margin-bottom: 15px; }
+    .hero-profile p { max-width: 700px; margin: 10px auto; color: #555; line-height: 1.6; font-style: italic; font-size: 1.1rem; }
+
+    /* Quotes Gallery */
+    .quotes-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px auto;
+      max-width: 1200px;
+    }
+    .quote-card {
+      background: white;
+      border-radius: 15px;
+      width: 250px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .quote-card img {
+      width: 100%;
+      height: 250px;
+      border-radius: 15px;
+      object-fit: cover;
+      margin-bottom: 15px;
+      transition: transform 0.6s ease;
+    }
+    .quote-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.2); }
+    .quote-card:hover img { transform: scale(1.05); }
+    .quote-card p { font-size: 14px; color: #555; line-height: 1.5; }
+
+    /* Facts Section */
+    .facts-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px auto;
+      max-width: 1200px;
+    }
+    .fact-card {
+      background: white;
+      border-radius: 15px;
+      width: 250px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+    }
+    .fact-card img {
+      width: 100%;
+      height: 250px;
+      border-radius: 15px;
+      object-fit: cover;
+      margin-bottom: 15px;
+      transition: transform 0.6s ease;
+    }
+    .fact-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.2); }
+    .fact-card:hover img { transform: scale(1.05); }
+    .fact-card p { font-size: 14px; color: #555; line-height: 1.5; }
+    .fact-card span { display: block; margin-top: 10px; font-size: 12px; color: #888; font-style: italic; }
+
+    /* Delete Button */
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #f44336;
+      border: none;
+      color: white;
+      font-weight: bold;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s;
+    }
+    .delete-btn:hover { background: #d32f2f; }
+
+    /* Add Fact Form */
+    .add-fact-form {
+      background: white;
+      padding: 30px;
+      margin: 40px auto;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .add-fact-form h3 { text-align: center; color: #2c3e50; margin-bottom: 15px; }
+    .add-fact-form input, .add-fact-form textarea, .add-fact-form button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .add-fact-form input:focus, .add-fact-form textarea:focus { border-color: #4CAF50; }
+    .add-fact-form button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .add-fact-form button:hover { background: #43a047; }
+
+    @media (max-width: 768px) {
+      .quote-card, .fact-card { width: 90%; }
+      .hero-profile h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fas fa-paw logo-icon"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('routine') }}">Routine</a>
+      <a href="{{ url_for('treatment') }}">Treatment</a>
+      <a href="{{ url_for('listing') }}">Listing</a>
+      <a href="{{ url_for('rescue') }}">Rescue</a>
+      <a href="{{ url_for('all_animals') }}">All_Animals</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-profile">
+    <h1>Welcome, {{ username }} 🐾</h1>
+    <p>
+      "Until one has loved an animal, a part of one's soul remains unawakened." – Anatole France  
+      <br>
+      Here you can manage routines, treatments, details, and listings of your beloved animals.
+    </p>
+  </section>
+
+  <!-- Quotes Gallery -->
+  <div class="quotes-gallery">
+    <div class="quote-card">
+      <img src="{{ url_for('static', filename='MG.jpg') }}" alt="Mahatma Gandhi">
+      <p>"The greatness of a nation and its moral progress can be judged by the way its animals are treated." – Mahatma Gandhi</p>
+    </div>
+    <div class="quote-card">
+      <img src="{{ url_for('static', filename='GE.jpg') }}" alt="George Eliot">
+      <p>"Animals are such agreeable friends—they ask no questions; they pass no criticisms." – George Eliot</p>
+    </div>
+    <div class="quote-card">
+      <img src="{{ url_for('static', filename='CG.jpg') }}" alt="Charles de Gaulle">
+      <p>"The better I get to know men, the more I find myself loving dogs." – Charles de Gaulle</p>
+    </div>
+  </div>
+
+  <!-- Default Facts Section -->
+  <div class="facts-gallery">
+    <div class="fact-card">
+      <img src="{{ url_for('static', filename='puppies.jpeg') }}" alt="Puppies">
+      <p>Puppies have a sense of smell 40 times stronger than humans!</p>
+    </div>
+    <div class="fact-card">
+      <img src="{{ url_for('static', filename='C-D.webp') }}" alt="Cats and Dogs">
+      <p>Cats can make over 100 sounds, while dogs can make about 10.</p>
+    </div>
+    <div class="fact-card">
+      <img src="{{ url_for('static', filename='p.jpg') }}" alt="Elephants">
+      <p>Elephants are the only mammals that can’t jump.</p>
+    </div>
+    <div class="fact-card">
+      <img src="{{ url_for('static', filename='R.jpg') }}" alt="Rabbits">
+      <p>Rabbits have nearly 360° vision to spot predators easily.</p>
+    </div>
+    <div class="fact-card">
+      <img src="{{ url_for('static', filename='D.jpg') }}" alt="Dogs">
+      <p>Dogs can understand up to 250 words and gestures, similar to a toddler.</p>
+    </div>
+    <div class="fact-card">
+      <img src="{{ url_for('static', filename='Cat.jpg') }}" alt="Cats">
+      <p>Cats spend about 70% of their lives sleeping. True nappers!</p>
+    </div>
+  </div>
+
+  <!-- Add Fact Form -->
+  <div class="add-fact-form">
+    <h3>Share Your Animal Fact 🐾</h3>
+    <form method="POST" enctype="multipart/form-data">
+      <textarea name="fact" placeholder="Write an interesting animal fact..." required></textarea>
+      <label><b>Upload Image:</b></label>
+      <input type="file" name="image_file" accept="image/*">
+      <label><b>Or enter Image URL:</b></label>
+      <input type="text" name="image_url" placeholder="Enter an image URL (optional)">
+      <button type="submit">Add Fact</button>
+    </form>
+  </div>
+
+  <!-- User-added Facts -->
+  <section class="facts-gallery">
+    {% for fact in facts %}
+      <div class="fact-card">
+        {% if fact[3] %}
+          <img src="{{ fact[3] }}" alt="Animal Image">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1507149833265-60c372daea22?auto=format&fit=crop&w=400&q=80" alt="Default Animal">
+        {% endif %}
+        <p>{{ fact[2] }}</p>
+        <span>— Added by {{ fact[1] }}</span>
+
+        {% if fact[1] == username %}
+          <form method="POST" action="{{ url_for('delete_fact', fact_id=fact[0]) }}">
+            <button type="submit" class="delete-btn">Delete</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+
+</body>
+</html>

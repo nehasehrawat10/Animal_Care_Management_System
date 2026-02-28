@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animal Listings | AnimalCare</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: linear-gradient(120deg, #f9fff9, #f1faff);
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-icon {
+      color: #4caf50;
+      font-size: 26px;
+      margin-right: 10px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .nav-right a {
+      text-decoration: none;
+      color: #333;
+      margin-left: 20px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-right a:hover {
+      color: #4caf50;
+    }
+
+    /* Section */
+    .animal-section {
+      max-width: 1300px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .animal-section h2 {
+      color: #2e7d32;
+      font-size: 2rem;
+      border-left: 6px solid #4caf50;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .breed-grid {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+
+    .breed-grid::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .breed-grid::-webkit-scrollbar-thumb {
+      background: #4caf50;
+      border-radius: 4px;
+    }
+
+    /* Breed Card */
+    .breed-card {
+      background: #fff;
+      flex: 0 0 240px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .breed-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .breed-card img {
+      width: 100%;
+      height: 180px;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      object-fit: cover;
+    }
+
+    .breed-info {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .breed-info h3 {
+      margin: 5px 0;
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    .breed-info p {
+      margin: 3px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* === LISTING PAGE BUTTONS === */
+.actions {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actions a, 
+.actions button {
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* Buy Button */
+.buy {
+  background: linear-gradient(135deg, #4CAF50, #43a047);
+}
+.buy:hover {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Wishlist Button */
+.wishlist {
+  background: linear-gradient(135deg, #f06292, #ec407a);
+}
+.wishlist:hover {
+  background: linear-gradient(135deg, #ec407a, #e91e63);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Share Button */
+.share {
+  background: linear-gradient(135deg, #42a5f5, #1e88e5);
+}
+.share:hover {
+  background: linear-gradient(135deg, #1e88e5, #1976d2);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .actions a, .actions button {
+    width: 90%;
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+}
+
+    
+
+    /* Add New Listing Form */
+    .add-section {
+      background: #fff;
+      max-width: 600px;
+      margin: 60px auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    .add-section h2 {
+      color: #2e7d32;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .add-section form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .submit-btn {
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .submit-btn:hover { background: #43a047; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #666;
+      background-color: #fff;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fas fa-paw logo-icon"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('profile') }}">Back</a>
+      <a href="{{ url_for('orders') }}">My Orders</a>
+      <a href="{{ url_for('wishlist') }}">Wishlist</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Dynamic Animal Sections -->
+  {% for category, breeds in animals.items() %}
+  <div class="animal-section">
+    <h2>{{ category }}</h2>
+    <div class="breed-grid">
+      {% for breed in breeds %}
+      <div class="breed-card">
+        <img src="{{ breed.image }}" alt="{{ breed.name }}">
+        <div class="breed-info">
+          <h3>{{ breed.name }}</h3>
+          <p>Price: ₹{{ breed.price }}</p>
+          <p>Place: {{ breed.place }}</p>
+        </div>
+        <div class="actions">
+          <a href="{{ url_for('payment', listing_id=breed.id) }}" class="buy">
+            <i class="fas fa-credit-card"></i> Buy 
+          </a>
+          <button class="wishlist" onclick="addToWishlist('{{ breed.id }}')">
+            <i class="fas fa-heart"></i> Wishlist
+          </button>
+          <button class="share" onclick="shareItem('{{ breed.name }}')">
+            <i class="fas fa-share-alt"></i> Share
+          </button>
+        </div>
+        
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- Add Animal Listing Section -->
+  <div class="add-section">
+    <h2>Add Your Animal Breed for Sale</h2>
+    <form action="{{ url_for('add_listing') }}" method="POST" enctype="multipart/form-data">
+      <select name="animal_type" required>
+        <option value="">Select Animal Type</option>
+        <option value="Cat">Cat</option>
+        <option value="Dog">Dog</option>
+        <option value="Horse">Horse</option>
+        <option value="Cow">Cow</option>
+        <option value="Monkey">Monkey</option>
+        <option value="Buffalo">Buffalo</option>
+        <option value="Deer">Deer</option>
+      </select>
+      <input type="text" name="breed_name" placeholder="Breed Name" required>
+      <input type="text" name="place" placeholder="Place" required>
+      <input type="number" name="price" placeholder="Price in ₹" required>
+      <input type="file" name="image" accept="image/*" required>
+      <button class="submit-btn" type="submit"><i class="fas fa-plus-circle"></i> Add to Listings</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2025 AnimalCare | All Rights Reserved 🐾</p>
+  </footer>
+
+  <script>
+    function buyItem(id) {
+      window.location.href = `/buy/${id}`;
+    }
+
+    function addToWishlist(id) {
+      fetch(`/wishlist/add/${id}`, { method: "POST" })
+        .then(response => {
+          if (response.ok) alert("Added to Wishlist ❤️");
+          else alert("Error adding to wishlist");
+        });
+    }
+
+    function shareItem(name) {
+      const shareData = {
+        title: "Check out this animal breed!",
+        text: `Look at this amazing ${name} breed on AnimalCare 🐾`,
+        url: window.location.href,
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(err => console.log("Share failed:", err));
+      } else {
+        alert("Sharing not supported on this browser.");
+      }
+    }
+  </script>
+</body>
+</html>

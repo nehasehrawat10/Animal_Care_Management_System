@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pig Routine | Animal Care</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #fff8e1, #f9f9f9);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left { display: flex; align-items: center; }
+    .logo-icon { font-size: 28px; color: #e67e22; margin-right: 10px; }
+    .brand-name { font-size: 20px; font-weight: 600; color: #2c3e50; }
+    .nav-right a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-right a:hover { color: #e67e22; }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(120deg, #fff3e0, #ffffff);
+    }
+    .hero h1 {
+      font-size: 2.3rem;
+      color: #2c3e50;
+    }
+    .hero p {
+      color: #555;
+      max-width: 700px;
+      margin: 15px auto;
+      font-size: 1.1rem;
+    }
+
+    /* Routine Container */
+    .routine-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 50px 10%;
+    }
+
+    /* Routine Card */
+    .routine-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .routine-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .routine-card h3 {
+      color: #e67e22;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    .routine-card p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    /* Button */
+    .mark-btn {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .mark-btn:hover {
+      background: #d35400;
+    }
+    .done {
+      background: #ffcc80 !important;
+      color: #333;
+    }
+
+    /* Notification */
+    #notification {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #e67e22;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: fadeInOut 4s ease;
+      z-index: 999;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(10px); }
+      10%, 90% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.8rem; }
+      .routine-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fas fa-paw logo-icon"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('routine') }}">Back</a>
+      <a href="{{ url_for('rescue') }}">Rescue</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>🐷 Daily Pig Care Routine</h1>
+    <p>Pigs are intelligent, social animals. A daily routine keeps them clean, healthy, and emotionally content. Follow these easy steps every day!</p>
+  </section>
+
+  <!-- Routine Steps -->
+  <section class="routine-container">
+    <div class="routine-card">
+      <h3>1. Morning Feeding</h3>
+      <p>Feed pigs twice a day with grains, vegetables, and clean water. Avoid overfeeding to prevent obesity.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>2. Clean Water Supply</h3>
+      <p>Ensure pigs have constant access to fresh, clean water. Replace the water daily to prevent bacterial growth.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>3. Shelter Maintenance</h3>
+      <p>Clean the pigsty every morning. Remove old bedding and add dry straw or sawdust for comfort.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>4. Exercise & Playtime</h3>
+      <p>Pigs love to explore! Allow them space to roam or provide toys to keep them mentally active.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>5. Bathing or Mud Time</h3>
+      <p>Pigs can’t sweat. Let them enjoy mud baths or provide cool water areas to help regulate body temperature.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+
+    <div class="routine-card">
+      <h3>6. Evening Feeding & Rest</h3>
+      <p>Feed pigs again in the evening and ensure the shelter is dry, warm, and free from pests before they sleep.</p>
+      <button class="mark-btn" onclick="markDone(this)">Mark as Done</button>
+    </div>
+  </section>
+
+  <!-- Notification -->
+  <div id="notification">
+    🐖 Well done! You’ve completed your pig care routine for today!
+  </div>
+
+  <script>
+    function markDone(btn) {
+      btn.classList.add('done');
+      btn.textContent = "Completed ✅";
+      checkAllDone();
+    }
+
+    function checkAllDone() {
+      const buttons = document.querySelectorAll('.mark-btn');
+      const allDone = Array.from(buttons).every(btn => btn.classList.contains('done'));
+      if (allDone) {
+        showNotification();
+        localStorage.setItem('pigRoutineDone', new Date().toDateString());
+      }
+    }
+
+    function showNotification() {
+      const note = document.getElementById('notification');
+      note.style.display = 'block';
+      setTimeout(() => note.style.display = 'none', 4000);
+    }
+
+    // Daily Reset
+    window.onload = () => {
+      const lastDone = localStorage.getItem('pigRoutineDone');
+      if (lastDone !== new Date().toDateString()) {
+        document.querySelectorAll('.mark-btn').forEach(btn => {
+          btn.classList.remove('done');
+          btn.textContent = "Mark as Done";
+        });
+      }
+    };
+  </script>
+
+</body>
+</html>

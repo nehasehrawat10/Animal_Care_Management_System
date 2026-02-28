@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Dashboard | AnimalCare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { font-family: Poppins, sans-serif; background: #f1f8e9; margin: 0; padding: 0; }
+    .navbar { background: white; padding: 15px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display:flex; justify-content:space-between; align-items:center;}
+    .navbar h2 { color: #2e7d32; }
+    .users { margin: 30px auto; max-width: 700px; }
+    .user { background: white; padding: 15px 20px; border-radius: 10px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 3px 6px rgba(0,0,0,0.1);}
+    .user button { background: #4caf50; border:none; color:white; padding:8px 15px; border-radius:8px; cursor:pointer; }
+    .chat-box { position: fixed; bottom: 20px; right: 20px; width: 350px; height: 500px; background: white; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.2); display:none; flex-direction: column; }
+    .chat-header { background: #4caf50; color: white; padding: 10px; font-weight: 600; display:flex; justify-content:space-between; }
+    .chat-body { flex:1; padding:10px; overflow-y:auto; background:#f7f7f7; }
+    .chat-message { padding:8px 12px; border-radius:12px; margin:5px 0; max-width:70%; }
+    .sender { background:#4caf50; color:white; align-self:flex-end; }
+    .receiver { background:#e0e0e0; color:#333; align-self:flex-start; }
+    .chat-input { display:flex; border-top:1px solid #ccc; }
+    .chat-input input { flex:1; padding:10px; border:none; outline:none; }
+    .chat-input button { background:#4caf50; color:white; border:none; padding:0 15px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h2>Welcome, Dr. {{ doctor_name }}</h2>
+    <a href="{{ url_for('logout') }}" style="color:#333;text-decoration:none;">Logout</a>
+  </div>
+
+  <div class="users">
+    <h3 style="color:#2e7d32;">Messages from Users:</h3>
+    {% for sender in senders %}
+      <div class="user">
+        <span><i class="fas fa-user"></i> {{ sender }}</span>
+        <button onclick="openChat('{{ sender }}')">Open Chat</button>
+      </div>
+    {% else %}
+      <p>No messages yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <span id="chatWith"></span>
+      <button onclick="closeChat()" style="background:none;border:none;color:white;font-size:18px;">&times;</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input">
+      <input type="text" id="chatMessage" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    let chatUser = '';
+
+    function openChat(user){
+      chatUser = user;
+      document.getElementById('chatWith').innerText = 'Chat with ' + user;
+      document.getElementById('chatBox').style.display = 'flex';
+      loadMessages();
+    }
+
+    function closeChat(){
+      document.getElementById('chatBox').style.display = 'none';
+    }
+
+    async function sendMessage(){
+      const msg = document.getElementById('chatMessage').value.trim();
+      if(!msg) return;
+      const formData = new FormData();
+      formData.append('receiver', chatUser);
+      formData.append('message', msg);
+      await fetch('/send_message', {method:'POST', body:formData});
+      document.getElementById('chatMessage').value='';
+      loadMessages();
+    }
+
+    async function loadMessages(){
+      const res = await fetch('/get_messages/' + chatUser);
+      const data = await res.json();
+      const body = document.getElementById('chatBody');
+      body.innerHTML='';
+      data.forEach(m=>{
+        const div=document.createElement('div');
+        div.className='chat-message ' + (m[0]==='{{ doctor_name }}'?'sender':'receiver');
+        div.innerText = m[1];
+        body.appendChild(div);
+      });
+      body.scrollTop = body.scrollHeight;
+    }
+
+    setInterval(()=>{ 
+      if(document.getElementById('chatBox').style.display==='flex') loadMessages(); 
+    }, 2000);
+  </script>
+</body>
+</html>

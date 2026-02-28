@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Animals | AnimalCare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: #f9fffa;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 15px 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #2e7d32;
+    }
+
+    .navbar .nav-links a {
+      text-decoration: none;
+      color: #333;
+      margin-left: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .navbar .nav-links a:hover {
+      color: #4caf50;
+    }
+
+    /* Animal Section */
+    .animal-section {
+      margin: 50px auto;
+      max-width: 1300px;
+      padding: 0 20px;
+    }
+
+    .animal-section h2 {
+      font-size: 2rem;
+      color: #2e7d32;
+      border-left: 6px solid #4caf50;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .breed-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: flex-start;
+    }
+
+    /* Breed Card */
+    .breed-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 230px;
+      transition: 0.3s;
+    }
+
+    .breed-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .breed-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .breed-info {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .breed-info h3 {
+      margin: 6px 0;
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    .breed-info p {
+      margin: 3px 0;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      border-top: 1px solid #eee;
+    }
+
+    .actions button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .buy { background: #4caf50; }
+    .buy:hover { background: #43a047; }
+
+    .wishlist { background: #f06292; }
+    .wishlist:hover { background: #ec407a; }
+
+    .share { background: #42a5f5; }
+    .share:hover { background: #1e88e5; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-paw"></i> AnimalCare
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('profile') }}">Back</a>
+      <a href="{{ url_for('orders') }}">My Orders</a>
+      <a href="{{ url_for('wishlist') }}">Wishlist</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Animal Sections -->
+  {% for animal, breeds in animals.items() %}
+  <div class="animal-section">
+    <h2>{{ animal }}</h2>
+    <div class="breed-container">
+      {% for breed in breeds %}
+      <div class="breed-card">
+        <img src="{{ breed.image_url }}" alt="{{ breed.breed_name }}">
+        <div class="breed-info">
+          <h3>{{ breed.breed_name }}</h3>
+          <p>💰 ₹{{ breed.price }}</p>
+        </div>
+        <div class="actions">
+          <a href="{{ url_for('payment', listing_id=breed.id) }}" class="btn btn-primary">Buy Now</a>
+          <button class="wishlist" onclick="addToWishlist('{{ breed.id }}')"><i class="fas fa-heart"></i></button>
+          <button class="share" onclick="shareItem('{{ breed.breed_name }}')"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <footer>
+    © 2025 AnimalCare | All Rights Reserved 🐾
+  </footer>
+
+  <script>
+    function buyItem(id) {
+      fetch(`/buy/${id}`, { method: 'POST' })
+        .then(res => res.ok ? alert('Item added to your orders ✅') : alert('Error adding order'))
+    }
+
+    function addToWishlist(id) {
+      fetch(`/wishlist/add/${id}`, { method: 'POST' })
+        .then(res => res.ok ? alert('Added to Wishlist ❤️') : alert('Error adding to wishlist'))
+    }
+
+    function shareItem(name) {
+      const data = {
+        title: "Check out this animal breed!",
+        text: `Look at this amazing ${name} breed on AnimalCare 🐾`,
+        url: window.location.href
+      };
+      if (navigator.share) navigator.share(data);
+      else alert("Sharing not supported on your browser.");
+    }
+  </script>
+</body>
+</html>

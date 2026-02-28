@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Routine | Animal Care</title>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <style>
+    /* === Navbar === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left { display: flex; align-items: center; }
+    .logo-icon { font-size: 28px; color: #4CAF50; margin-right: 10px; }
+    .brand-name { font-size: 20px; font-weight: 600; color: #2c3e50; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-right a { margin-left: 20px; text-decoration: none; font-weight: 500; color: #444; transition: 0.3s; }
+    .nav-right a:hover { color: #4CAF50; }
+    .nav-right input[type="text"] {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-left: 15px;
+      outline: none;
+    }
+
+    /* === Hero Section === */
+    .hero-details {
+      padding: 60px 10%;
+      text-align: center;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-details h1 {
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    .hero-details p {
+      font-size: 1.2rem;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto 40px auto;
+      line-height: 1.6;
+    }
+    .hero-details .hero-image {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      animation: floatBlur 6s ease-in-out infinite;
+      filter: blur(3px);
+      margin: auto;
+      display: block;
+    }
+    @keyframes floatBlur {
+      0% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+      100% { transform: translateY(0px) scale(1); }
+    }
+
+    /* === Scrollable animal cards === */
+    .animal-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 30px 10%;
+      scroll-behavior: smooth;
+      justify-content: flex-start;
+    }
+    .animal-card {
+      flex: 0 0 180px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .animal-card img {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .animal-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.2); }
+    .animal-card:hover img { transform: scale(1.05); }
+
+    /* === Name and content container below each card === */
+    .animal-content {
+      background: #f7f9fc;
+      padding: 12px;
+      border-radius: 0 0 15px 15px;
+      font-size: 1rem;
+      color: #333;
+      min-height: 60px;
+      transition: background 0.3s ease;
+    }
+    .animal-name {
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+
+    /* Scrollbar styling */
+    .animal-scroll::-webkit-scrollbar { height: 8px; }
+    .animal-scroll::-webkit-scrollbar-thumb { background: #4CAF50; border-radius: 4px; }
+    .animal-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-details h1 { font-size: 2rem; }
+      .hero-details p { font-size: 1rem; }
+      .animal-card { flex: 0 0 140px; }
+      .animal-card img { height: 120px; }
+      .animal-content { font-size: 0.9rem; min-height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <i class="fas fa-paw logo-icon"></i>
+      <span class="brand-name">AnimalCare</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('profile') }}">Back</a>
+      <a href="{{ url_for('rescue') }}">Rescue</a>
+      <input type="text" id="animalSearch" placeholder="Search animals..." onkeyup="searchAnimal()" />
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-details">
+    <h1>Discover Our Animals 🐾</h1>
+    <p>Hover over any animal to see its care routine summary inside the box below the picture!</p>
+    <img src="{{ url_for('static', filename='pic.avif') }}" alt="Beautiful animal" class="hero-image">
+  </section>
+
+  <!-- Scrollable Animal Cards -->
+  <section class="animal-scroll" id="animal-list">
+    <div class="animal-card" data-desc="Cats require daily feeding, grooming, and playtime to stay healthy and happy." onclick="window.location='{{ url_for('routine_cats') }}'">
+      <img src="{{ url_for('static', filename='Cat.jpg') }}" alt="Cats">
+      <div class="animal-content">
+        <div class="animal-name">Cats</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Dogs need daily walks, proper diet, grooming, and training routines to thrive." onclick="window.location='{{ url_for('routine_dogs') }}'">
+      <img src="{{ url_for('static', filename='dog.jpg') }}" alt="Dogs">
+      <div class="animal-content">
+        <div class="animal-name">Dogs</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Cows require regular milking, feeding, shelter maintenance, and veterinary care." onclick="window.location='{{ url_for('routine_cows') }}'">
+      <img src="{{ url_for('static', filename='cow.jpg') }}" alt="Cows">
+      <div class="animal-content">
+        <div class="animal-name">Cows</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Monkeys need social interaction, healthy diet, and enriched environments for mental stimulation." onclick="window.location='{{ url_for('routine_monkeys') }}'">
+      <img src="{{ url_for('static', filename='monkey.jpg') }}" alt="Monkeys">
+      <div class="animal-content">
+        <div class="animal-name">Monkeys</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Buffalos need clean water, proper feeding, and health monitoring for optimal growth." onclick="window.location='{{ url_for('routine_buffalos') }}'">
+      <img src="{{ url_for('static', filename='buffalo.webp') }}" alt="Buffalos">
+      <div class="animal-content">
+        <div class="animal-name">Buffalos</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Horses require grooming, daily exercise, proper feeding, and hoof care." onclick="window.location='{{ url_for('routine_horses') }}'">
+      <img src="{{ url_for('static', filename='horse.jpg') }}" alt="Horses">
+      <div class="animal-content">
+        <div class="animal-name">Horses</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Pigs need clean pens, nutritious food, and social interactions to stay healthy." onclick="window.location='{{ url_for('routine_pigs') }}'">
+      <img src="{{ url_for('static', filename='pig.jpg') }}" alt="Pigs">
+      <div class="animal-content">
+        <div class="animal-name">Pigs</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Bulls require proper feeding, shelter, and careful handling routines." onclick="window.location='{{ url_for('routine_bulls') }}'">
+      <img src="{{ url_for('static', filename='bull.jpg') }}" alt="Bulls">
+      <div class="animal-content">
+        <div class="animal-name">Bulls</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+
+    <div class="animal-card" data-desc="Deers need fresh forage, safe habitats, and minimal stress environments." onclick="window.location='{{ url_for('routine_deers') }}'">
+      <img src="{{ url_for('static', filename='deer.webp') }}" alt="Deers">
+      <div class="animal-content">
+        <div class="animal-name">Deers</div>
+        <div class="animal-summary">Hover to see routine summary</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Hover effect to update content inside the container
+    const cards = document.querySelectorAll('.animal-card');
+    cards.forEach(card => {
+      const summaryDiv = card.querySelector('.animal-summary');
+      const defaultText = "Hover to see routine summary";
+      card.addEventListener('mouseover', () => {
+        summaryDiv.textContent = card.getAttribute('data-desc');
+      });
+      card.addEventListener('mouseout', () => {
+        summaryDiv.textContent = defaultText;
+      });
+    });
+
+    // Search functionality
+    function searchAnimal() {
+      const input = document.getElementById('animalSearch').value.toLowerCase();
+      cards.forEach(card => {
+        const name = card.querySelector('.animal-name').textContent.toLowerCase();
+        card.style.display = name.includes(input) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
